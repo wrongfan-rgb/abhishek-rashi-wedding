@@ -53,6 +53,7 @@ h1,h2,h3,p{text-wrap:balance}
 
 
 /*cp*/.cp .pair{transform-box:view-box;transform-origin:65px 156px;animation:cpPair 7s ease-in-out infinite}.cp .dance{animation:cpDance 3.6s ease-in-out infinite}.cp .sk{transform-box:fill-box;transform-origin:50% 0;animation:cpSkirt 3.8s ease-in-out infinite}.cp .sw{transform-box:fill-box;transform-origin:50% 0;animation:cpSw 4.4s ease-in-out infinite}.cp .fallp{animation:cpFall 5.4s linear infinite}.cp .note{animation:cpNote 4.2s ease-out infinite}@keyframes cpPair{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}@keyframes cpDance{0%,100%{transform:rotate(-2.6deg) translateY(0)}25%{transform:rotate(0) translateY(-1.5px)}50%{transform:rotate(2.6deg) translateY(0)}75%{transform:rotate(0) translateY(-1.5px)}}@keyframes cpSkirt{0%,100%{transform:skewX(0) scaleX(1)}50%{transform:skewX(-3deg) scaleX(1.035)}}@keyframes cpSw{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}@keyframes cpFall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}85%{opacity:.9}100%{transform:translateY(140px) rotate(220deg);opacity:0}}@keyframes cpNote{0%{transform:translateY(10px);opacity:0}25%{opacity:1}100%{transform:translateY(-22px);opacity:0}}@media (prefers-reduced-motion:reduce){.cp *{animation:none!important}}/*/cp*/
+/*v2*/.vmed,.vtx{transition:opacity .9s ease,transform 1.3s cubic-bezier(.16,1,.3,1)}.vw .vmed{opacity:0;transform:scale(.5) rotate(-140deg)}.vw .vtx{opacity:0;transform:translateY(22px)}.vw.arrive .vmed,.vw.arrive .vtx{opacity:1;transform:none}.vhalo{position:absolute;left:50%;top:50%;width:180%;height:180%;margin:-90% 0 0 -90%;border-radius:50%;background:radial-gradient(circle,rgba(242,207,134,.6),rgba(242,207,134,0) 64%);animation:halo 2.8s ease-in-out infinite;pointer-events:none}@keyframes halo{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}.mpin{transform:translateY(-30px);opacity:0;transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .4s}.pinon .mpin{transform:none;opacity:1}.mlabel{opacity:0;transition:opacity .7s .55s}.pinon .mlabel{opacity:1}.mapcard{animation:mglow 3.4s ease-in-out infinite}@keyframes mglow{0%,100%{box-shadow:0 12px 28px rgba(120,70,30,.10),0 0 0 0 rgba(201,151,63,0)}50%{box-shadow:0 12px 28px rgba(120,70,30,.14),0 0 0 6px rgba(201,151,63,.16)}}.mapbtn{position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(15,92,85,.28)}.mapbtn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0));animation:mshine 3.8s ease-in-out infinite}@keyframes mshine{0%,55%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){.vhalo,.mapcard,.mapbtn::after{animation:none}.mpin,.mlabel{opacity:1;transform:none}}/*/v2*/
 
 </style>
 </head>
@@ -146,7 +147,7 @@ h1,h2,h3,p{text-wrap:balance}
 </div>
 </div>
 </section>
-<section aria-label="Save the date" id="date" style="position: relative; height: 220vh; background: rgb(255, 248, 238); color: rgb(58, 36, 51);">
+<section aria-label="Save the date" id="date" style="position: relative; height: 300vh; background: rgb(255, 248, 238); color: rgb(58, 36, 51);">
 <div class="jaali" style="position: sticky; top: 0px; height: 100svh; overflow: hidden; perspective: 1600px; background-color: rgb(253, 243, 234);">
 <div style="position: absolute; inset: 0px; display: flex; flex-wrap: wrap; align-items: center; place-content: center; gap: 26px clamp(40px, 7vw, 110px); padding: clamp(24px, 6vh, 84px) 18px clamp(16px, 3vh, 26px); box-sizing: border-box; text-align: center; opacity: 0.25; transform: scale(0.92); transform-origin: 50% 50%;">
 <div style="flex: 0 1 400px; display: flex; flex-direction: column; align-items: center;">
@@ -159,21 +160,21 @@ h1,h2,h3,p{text-wrap:balance}
 <div style="margin-top: 7px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">Days</span></div>
 </div>
 <div style="width: clamp(64px, 8vw, 82px); padding: 14px 0px 10px; border-radius: 41px 41px 10px 10px; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.55); box-shadow: rgba(120, 80, 40, 0.08) 0px 6px 16px;">
-<div style="font-family: Cinzel, serif; font-weight: 500; font-size: clamp(24px, 2.8vw, 31px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: rgb(15, 92, 85);"><span class="sc-interp">17</span></div>
+<div style="font-family: Cinzel, serif; font-weight: 500; font-size: clamp(24px, 2.8vw, 31px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: rgb(15, 92, 85);"><span class="sc-interp">12</span></div>
 <div style="margin-top: 7px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">Hours</span></div>
 </div>
 <div style="width: clamp(64px, 8vw, 82px); padding: 14px 0px 10px; border-radius: 41px 41px 10px 10px; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.55); box-shadow: rgba(120, 80, 40, 0.08) 0px 6px 16px;">
-<div style="font-family: Cinzel, serif; font-weight: 500; font-size: clamp(24px, 2.8vw, 31px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: rgb(15, 92, 85);"><span class="sc-interp">36</span></div>
+<div style="font-family: Cinzel, serif; font-weight: 500; font-size: clamp(24px, 2.8vw, 31px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: rgb(15, 92, 85);"><span class="sc-interp">40</span></div>
 <div style="margin-top: 7px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">Mins</span></div>
 </div>
 <div style="width: clamp(64px, 8vw, 82px); padding: 14px 0px 10px; border-radius: 41px 41px 10px 10px; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.55); box-shadow: rgba(120, 80, 40, 0.08) 0px 6px 16px;">
-<div style="font-family: Cinzel, serif; font-weight: 500; font-size: clamp(24px, 2.8vw, 31px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: rgb(15, 92, 85);"><span class="sc-interp">02</span></div>
+<div style="font-family: Cinzel, serif; font-weight: 500; font-size: clamp(24px, 2.8vw, 31px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: rgb(15, 92, 85);"><span class="sc-interp">50</span></div>
 <div style="margin-top: 7px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">Secs</span></div>
 </div>
 </div>
 <p style='margin: 18px 0px 0px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; color: rgb(74, 53, 64);'>Salt Lake, Kolkata</p>
 </div>
-<figure style="flex: 0 1 400px; width: 100%; max-width: 400px; margin: 0px; padding: 9px; box-sizing: border-box; border: 1px solid rgba(201, 151, 63, 0.6); border-radius: 26px; background: rgba(255, 255, 255, 0.5);">
+<figure class="mapcard" style="flex: 0 1 400px; width: 100%; max-width: 400px; margin: 0px; padding: 9px; box-sizing: border-box; border: 1px solid rgba(201, 151, 63, 0.75); border-radius: 26px; background: rgba(255, 255, 255, 0.6);">
 <div style="position: relative; border-radius: 18px; overflow: hidden; background: rgb(251, 235, 221);">
 <svg aria-label="Kolkata at dusk: the Howrah Bridge over the Hooghly with the sun setting behind it, country boats on the river and lamps on the ghat steps" role="img" style="display: block; width: 100%; height: auto;" viewbox="0 0 400 250">
 <defs>
@@ -213,6 +214,9 @@ h1,h2,h3,p{text-wrap:balance}
 <g><circle cx="16" cy="211" fill="#FFE2A0" opacity=".35" r="5"></circle><circle cx="16" cy="211" fill="#FFF1C4" r="1.8"></circle><circle cx="46" cy="219" fill="#FFE2A0" opacity=".35" r="5"></circle><circle cx="46" cy="219" fill="#FFF1C4" r="1.8"></circle><circle cx="74" cy="227" fill="#FFE2A0" opacity=".35" r="5"></circle><circle cx="74" cy="227" fill="#FFF1C4" r="1.8"></circle><circle cx="102" cy="235" fill="#FFE2A0" opacity=".35" r="5"></circle><circle cx="102" cy="235" fill="#FFF1C4" r="1.8"></circle></g>
 <text fill="#6B3A4E" font-family="'Tiro Bangla', serif" font-size="26" x="22" y="40">কলকাতা</text>
 <text fill="#A3245A" font-family="'Great Vibes', cursive" font-size="20" x="24" y="64">City of Joy</text>
+<g class="mlabel"><rect fill="#FFF8EE" height="18" rx="9" stroke="#C9973F" stroke-width=".8" width="56" x="306" y="99"></rect><text fill="#6B3A4E" font-family="'Marcellus', serif" font-size="9.5" letter-spacing=".6" text-anchor="middle" x="334" y="111.6">Salt Lake</text></g>
+<ellipse class="pinring" cx="372" cy="128.5" fill="none" rx="8" ry="3" stroke="#A3245A" stroke-width="1.4"></ellipse>
+<g class="mpin"><path d="M372 129 C366 120 361.5 115 361.5 108 A10.5 10.5 0 0 1 382.5 108 C382.5 115 378 120 372 129Z" fill="#A3245A" stroke="#FFF8EE" stroke-width="1.3"></path><circle cx="372" cy="108" fill="#FFF8EE" r="3.8"></circle></g>
 </svg>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 4px; padding: 12px 8px; background: rgb(255, 248, 238); border-top: 1px solid rgb(240, 220, 200);">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;"><svg aria-hidden="true" style="width: 30px; height: 30px;" viewbox="0 0 32 32"><path d="M9 13 H23 L21 26 H11Z" fill="#B5643C"></path><path d="M9 13 H23" stroke="#8E4A2A" stroke-width="1.4"></path><path d="M13 10 c-2 -2 2 -3 0 -6 M17 10 c-2 -2 2 -3 0 -6" fill="none" stroke="#C9A27A" stroke-linecap="round" stroke-width="1.2"></path></svg><span style="font-size: 10px; letter-spacing: 0.08em; color: rgb(90, 69, 80); text-align: center;">Bhaar chai</span></div>
@@ -223,11 +227,11 @@ h1,h2,h3,p{text-wrap:balance}
 </div>
 <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 8px 4px; text-align: left;">
 <span style='font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px; color: rgb(106, 74, 85);'>Salt Lake, Kolkata</span>
-<a href="https://maps.app.goo.gl/kPRkSifW7RZiwigF9?g_st=iw" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0px 14px; border-radius: 999px; background: rgb(15, 92, 85); color: rgb(255, 248, 238); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#F2CF86" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#F2CF86" r="2.3"></circle></svg>Open in Google Maps</a>
+<a class="mapbtn" href="https://maps.app.goo.gl/kPRkSifW7RZiwigF9?g_st=iw" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0px 14px; border-radius: 999px; background: rgb(15, 92, 85); color: rgb(255, 248, 238); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#F2CF86" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#F2CF86" r="2.3"></circle></svg>Open in Google Maps</a>
 </figcaption>
 </figure>
 </div>
-<div class="door" style="position: absolute; inset: 0px; background: rgb(253, 239, 228); display: flex; align-items: center; justify-content: center; will-change: transform;  opacity: 1;">
+<div class="door" style="position: absolute; inset: 0px; background: rgb(253, 239, 228); display: flex; align-items: center; justify-content: center; will-change: transform; box-shadow: rgba(110, 60, 30, 0.22) 0px -18px 36px;  opacity: 1;">
 <div aria-hidden="true" style="position: absolute; inset: 0px; background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0) 66%);"></div>
 <div aria-hidden="true" style="position: absolute; inset: clamp(16px, 3vw, 34px); border: 1px solid rgba(201, 151, 63, 0.75); border-radius: 6px;"></div>
 <div aria-hidden="true" style="position: absolute; inset: calc(8px + clamp(16px, 3vw, 34px)); border: 1px dashed rgba(201, 151, 63, 0.45); border-radius: 4px;"></div>
@@ -235,20 +239,21 @@ h1,h2,h3,p{text-wrap:balance}
 <svg aria-hidden="true" style="position: absolute; right: clamp(26px, 4vw, 48px); top: clamp(26px, 4vw, 48px); width: 44px; height: 44px; transform: scaleX(-1);" viewbox="0 0 60 60"><g fill="none" stroke="#C9973F" stroke-width="1.2"><path d="M4 56 C4 24 24 4 56 4"></path><path d="M14 56 C14 30 30 14 56 14"></path></g><circle cx="10" cy="10" fill="#C9973F" r="3"></circle></svg>
 <svg aria-hidden="true" style="position: absolute; left: clamp(26px, 4vw, 48px); bottom: clamp(26px, 4vw, 48px); width: 44px; height: 44px; transform: scaleY(-1);" viewbox="0 0 60 60"><g fill="none" stroke="#C9973F" stroke-width="1.2"><path d="M4 56 C4 24 24 4 56 4"></path><path d="M14 56 C14 30 30 14 56 14"></path></g><circle cx="10" cy="10" fill="#C9973F" r="3"></circle></svg>
 <svg aria-hidden="true" style="position: absolute; right: clamp(26px, 4vw, 48px); bottom: clamp(26px, 4vw, 48px); width: 44px; height: 44px; transform: scale(-1, -1);" viewbox="0 0 60 60"><g fill="none" stroke="#C9973F" stroke-width="1.2"><path d="M4 56 C4 24 24 4 56 4"></path><path d="M14 56 C14 30 30 14 56 14"></path></g><circle cx="10" cy="10" fill="#C9973F" r="3"></circle></svg>
-<div style="position: relative; text-align: center; padding: 0px 28px;">
-<svg aria-hidden="true" style="display: block; width: clamp(96px, 12vw, 130px); height: auto; margin: 0px auto;" viewbox="-60 -60 120 120">
+<div data-vin="" style="position: relative; text-align: center; padding: 0px 28px;">
+<div class="vmed" style="position: relative; width: clamp(96px, 12vw, 130px); margin: 0px auto;"><div aria-hidden="true" class="vhalo"></div>
+<svg aria-hidden="true" style="position: relative; display: block; width: 100%; height: auto; animation: 60s linear 0s infinite normal none running spin;" viewbox="-60 -60 120 120">
 <defs><path d="M0 -52 C-9 -40 -9 -30 0 -24 C9 -30 9 -40 0 -52Z" id="atP"></path></defs>
 <g fill="none" stroke="#C9973F" stroke-width="1.3"><circle r="56"></circle><circle r="50" stroke-dasharray="1.5 4"></circle><circle r="20"></circle></g>
 <g fill="#F6D9C4" stroke="#C9973F" stroke-width="1.1"><use href="#atP"></use><use href="#atP" transform="rotate(45)"></use><use href="#atP" transform="rotate(90)"></use><use href="#atP" transform="rotate(135)"></use><use href="#atP" transform="rotate(180)"></use><use href="#atP" transform="rotate(225)"></use><use href="#atP" transform="rotate(270)"></use><use href="#atP" transform="rotate(315)"></use></g>
 <circle fill="#A3245A" r="9"></circle><circle fill="#F2CF86" r="3.6"></circle>
-</svg>
-<p style='margin: 22px 0px 0px; font-family: "Tiro Devanagari Sanskrit", serif; font-size: 18px; color: rgb(140, 100, 32);'>॥ शुभ मुहूर्त ॥</p>
-<p style='margin: 8px 0px 0px; font-family: "Great Vibes", cursive; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.1; color: rgb(163, 36, 90);'>Our dates await</p>
-<p style='margin: 12px auto 0px; max-width: 420px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(17px, 1.9vw, 20px); line-height: 1.5; color: rgb(90, 69, 80);'>Every love story waits for its auspicious moment. Here is ours.</p>
-<div data-hint="" style="margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 1;">
-<span style="font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: rgb(140, 100, 32);">Keep scrolling</span>
+</svg></div>
+<p class="vtx" style='transition-delay: 0.25s; margin: 22px 0px 0px; font-family: "Tiro Devanagari Sanskrit", serif; font-size: 18px; color: rgb(140, 100, 32);'>॥ शुभ मुहूर्त ॥</p>
+<p class="vtx" style='transition-delay: 0.45s; margin: 8px 0px 0px; font-family: "Great Vibes", cursive; font-size: clamp(40px, 5.4vw, 62px); line-height: 1.1; color: rgb(163, 36, 90);'>Our dates await</p>
+<p class="vtx" style='transition-delay: 0.65s; margin: 12px auto 0px; max-width: 420px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(17px, 1.9vw, 20px); line-height: 1.5; color: rgb(90, 69, 80);'>Every love story waits for its auspicious moment. Here is ours.</p>
+<div data-hint="" style="margin-top: 28px; display: flex; justify-content: center; opacity: 1;"><div class="vtx" style="transition-delay: 1s; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+<span style="font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: rgb(140, 100, 32);">Scroll to unveil</span>
 <svg aria-hidden="true" style="width: 22px; height: 22px; animation: 2.4s ease-in-out 0s infinite normal none running cue;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#B8862F" stroke-linecap="round" stroke-width="1.6"></path></svg>
-</div>
+</div></div>
 </div>
 </div>
 </div>
@@ -257,15 +262,14 @@ h1,h2,h3,p{text-wrap:balance}
 <p class="rv" style="margin: 0px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: rgb(140, 100, 32);">Two days of celebration</p>
 <h2 class="rv" style="transition-delay: 0.08s; margin: 10px 0px 0px; font-family: Cinzel, serif; font-weight: 500; font-size: clamp(24px, 3.4vw, 36px); letter-spacing: 0.12em; line-height: 1.3; color: rgb(15, 92, 85);">WEDDING FESTIVITIES</h2>
 <svg aria-hidden="true" class="rv" style="transition-delay: 0.16s; display: block; width: 120px; height: 12px; margin: 18px auto 0px;" viewbox="0 0 120 12"><line stroke="#C9973F" x1="0" x2="50" y1="6" y2="6"></line><line stroke="#C9973F" x1="70" x2="120" y1="6" y2="6"></line><path d="M60 0 L66 6 L60 12 L54 6Z" fill="#C9973F"></path></svg>
-<p class="rv" style='transition-delay: 0.22s; margin: 16px auto 0px; max-width: 560px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; line-height: 1.5; color: rgb(90, 69, 80);'>Each celebration has its own colours. Timings and outfit details will be shared soon.</p>
 <div style="max-width: 1180px; margin: 84px auto 0px;">
 <div class="rv" style="display: flex; align-items: center; gap: clamp(10px, 3vw, 18px); max-width: 600px; margin: 0px auto 40px;">
 <span style="flex: 1 1 0%; min-width: 28px; height: 1px; background: rgb(217, 191, 140);"></span>
 <p style="margin: 0px; text-align: center; font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">Day one</span><br/><span style='font-family: "Cormorant Garamond", serif; font-size: clamp(20px, 5.2vw, 26px); white-space: nowrap; letter-spacing: 0.02em; text-transform: none; color: rgb(58, 36, 51);'><span class="sc-interp">Friday, 19 February 2027</span></span></p>
 <span style="flex: 1 1 0%; min-width: 28px; height: 1px; background: rgb(217, 191, 140);"></span>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 36px 30px; text-align: left;">
-<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; flex: 1 1 300px; max-width: 366px; display: flex; flex-direction: column; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0s;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 366px)); justify-content: center; gap: 36px 30px; text-align: left;">
+<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0px; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0s;">
 <div style="position: relative; height: 196px; overflow: hidden; flex: 0 0 auto; background-color: rgb(156, 28, 51); background-image: radial-gradient(circle, rgba(251, 227, 176, 0.3) 1.5px, transparent 2px), radial-gradient(circle, rgba(242, 193, 78, 0.22) 1.5px, transparent 2px); background-size: 22px 22px, 22px 22px; background-position: 0px 0px, 11px 11px;">
 <div aria-hidden="true" style="position: absolute; left: 0px; right: 0px; top: 0px; height: 16px; background: repeating-linear-gradient(135deg, rgb(242, 182, 50) 0px, rgb(242, 182, 50) 7px, rgb(31, 122, 90) 7px, rgb(31, 122, 90) 14px, rgb(224, 69, 123) 14px, rgb(224, 69, 123) 21px, rgb(246, 231, 200) 21px, rgb(246, 231, 200) 24px);"></div>
 <svg aria-hidden="true" style="position: absolute; left: 0px; top: 16px; width: 100%; height: 40px;"><defs><pattern height="40" id="lat" patternunits="userSpaceOnUse" width="30"><line stroke="#F2C14E" stroke-width="1.2" x1="15" x2="15" y1="0" y2="16"></line><circle cx="15" cy="18" fill="#F6E7C8" r="3.2"></circle><circle cx="15" cy="25" fill="#1F7A5A" r="2.4"></circle><path d="M11 27 H19 L17 38 H13Z" fill="#F2B632"></path></pattern></defs><rect fill="url(#lat)" height="40" width="100%"></rect></svg>
@@ -277,40 +281,38 @@ h1,h2,h3,p{text-wrap:balance}
 <h3 style='margin: 0px; font-family: "Great Vibes", cursive; font-weight: 400; font-size: 46px; line-height: 1.05; color: rgb(255, 244, 224);'><span class="sc-interp">Mayraa</span></h3>
 </div>
 </div>
-<div style="flex: 1 1 0%; display: flex; flex-direction: column; padding: 18px 22px 22px;">
+<div style="grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0px; align-content: start; padding: 18px 22px 22px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
 <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(15, 92, 85);"><span class="sc-interp">Fri 19 · Morning</span></span>
-<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);">[Time]</span>
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">11:30 AM onwards</span></span>
 </div>
-<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">The maternal family arrives with gifts and blessings.</span></p>
+<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">A Rajasthani morning of bandhani, leheriya and folk songs, as the maternal family arrives with gifts and blessings.</span></p>
 <div style="border-radius: 16px; background: rgb(253, 245, 236); border: 1px solid rgb(240, 224, 204); padding: 14px 16px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
 <span style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(140, 100, 32);">Dress code</span>
-<span aria-hidden="true" style="display: flex; gap: 5px;">
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
+<span aria-label="Colours: Rani pink, Kesariya, Haldi yellow, Leheriya green" role="img" style="display: flex; gap: 5px;">
+<span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(224, 69, 123);" title="Rani pink"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(238, 122, 26);" title="Kesariya"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(242, 182, 50);" title="Haldi yellow"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(31, 122, 90);" title="Leheriya green"></span>
 </span>
 </div>
+<p style='margin: 8px 0px 0px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; line-height: 1.3; color: rgb(122, 67, 0);'><span class="sc-interp">Dress in vibrant hues, traditional prints and a touch of Rajasthani charm</span></p>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#A3245A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 6 h10 l2 9 h-14z"></path><path d="M17 15 L8 42 h32 L31 15"></path><path d="M12 33 h24"></path><path d="M29 7 C40 10 42 22 38 30"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">Leheriya / Chunari</span></span>
 </div>
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#0F5C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 6 h12 l9 6 -3 8 -5 -2 v24 H17 V18 l-5 2 -3 -8z"></path><path d="M24 6 v14"></path><path d="M17 36 h14"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">Rajasthani Kurta / Bandhgala</span></span>
 </div>
 </div>
 </div>
-<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0px 16px; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">Groom's side</span></a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0px 16px; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">Bride's side</span></a>
+<div style="margin-top: 18px; align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0px 14px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">Groom's side</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0px 14px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">Bride's side</span></a>
 </div>
 </div>
 </article>
-<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; flex: 1 1 300px; max-width: 366px; display: flex; flex-direction: column; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0.12s;">
+<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0px; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0.12s;">
 <div style="position: relative; height: 196px; overflow: hidden; flex: 0 0 auto; background: linear-gradient(rgb(30, 20, 56) 0%, rgb(58, 31, 79) 100%);">
 <svg aria-hidden="true" preserveaspectratio="xMidYMin slice" style="position: absolute; inset: 0px; width: 100%; height: 100%;" viewbox="0 0 400 300"><g fill="#B98AE0" opacity=".07"><circle cx="330" cy="200" r="40"></circle><circle cx="60" cy="250" r="30"></circle><circle cx="250" cy="260" r="18"></circle><circle cx="370" cy="120" r="14"></circle></g><g fill="#F0C26B" font-family="serif" font-size="22" opacity=".35"><text x="340" y="250">♪</text><text x="300" y="170">♫</text></g></svg>
 <svg aria-hidden="true" style="position: absolute; left: 0px; top: 0px; width: 100%; height: auto;" viewbox="0 0 400 70">
@@ -325,35 +327,33 @@ h1,h2,h3,p{text-wrap:balance}
 <h3 style='margin: 0px; font-family: "Great Vibes", cursive; font-weight: 400; font-size: 46px; line-height: 1.05; color: rgb(248, 238, 251);'><span class="sc-interp">Sangeet</span></h3>
 </div>
 </div>
-<div style="flex: 1 1 0%; display: flex; flex-direction: column; padding: 18px 22px 22px;">
+<div style="grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0px; align-content: start; padding: 18px 22px 22px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
 <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(15, 92, 85);"><span class="sc-interp">Fri 19 · Evening</span></span>
-<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);">[Time]</span>
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">6 PM onwards</span></span>
 </div>
-<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">An evening of music, when both families take the stage.</span></p>
+<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">A night of music, dance and the exchange of rings, with both families taking the stage.</span></p>
 <div style="border-radius: 16px; background: rgb(253, 245, 236); border: 1px solid rgb(240, 224, 204); padding: 14px 16px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
 <span style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(140, 100, 32);">Dress code</span>
-<span aria-hidden="true" style="display: flex; gap: 5px;">
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
+<span aria-label="Colours: Midnight blue, Ice blue, Champagne, Silver" role="img" style="display: flex; gap: 5px;">
+<span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(31, 42, 77);" title="Midnight blue"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(191, 221, 239);" title="Ice blue"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(233, 211, 165);" title="Champagne"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(199, 203, 211);" title="Silver"></span>
 </span>
 </div>
+<p style='margin: 8px 0px 0px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; line-height: 1.3; color: rgb(122, 67, 0);'><span class="sc-interp">Chic western wear, a touch of sparkle &amp; your dancing shoes!</span></p>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#A3245A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 6 h10 l2 9 h-14z"></path><path d="M17 15 L8 42 h32 L31 15"></path><path d="M12 33 h24"></path><path d="M29 7 C40 10 42 22 38 30"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">Shimmery Dresses / Evening Gowns</span></span>
 </div>
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#0F5C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 6 h12 l9 6 -3 8 -5 -2 v24 H17 V18 l-5 2 -3 -8z"></path><path d="M24 6 v14"></path><path d="M17 36 h14"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">Suits / Smart Western Formals</span></span>
 </div>
 </div>
 </div>
-<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0px 16px; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">[Venue] · Map</span></a>
+<div style="margin-top: 18px; align-self: end; display: flex; flex-wrap: wrap; gap: 8px;">
+<a href="https://maps.app.goo.gl/F7rhyMfPu1VC19DR8?g_st=iw" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0px 14px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">Vedam Lawns · Map</span></a>
 </div>
 </div>
 </article>
@@ -365,8 +365,8 @@ h1,h2,h3,p{text-wrap:balance}
 <p style="margin: 0px; text-align: center; font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">Day two</span><br/><span style='font-family: "Cormorant Garamond", serif; font-size: clamp(20px, 5.2vw, 26px); white-space: nowrap; letter-spacing: 0.02em; text-transform: none; color: rgb(58, 36, 51);'><span class="sc-interp">Saturday, 20 February 2027</span></span></p>
 <span style="flex: 1 1 0%; min-width: 28px; height: 1px; background: rgb(217, 191, 140);"></span>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 36px 30px; text-align: left;">
-<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; flex: 1 1 300px; max-width: 366px; display: flex; flex-direction: column; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0.24s;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 366px)); justify-content: center; gap: 36px 30px; text-align: left;">
+<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0px; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0.24s;">
 <div style="position: relative; height: 196px; overflow: hidden; flex: 0 0 auto; background-color: rgb(248, 212, 88); background-image: radial-gradient(circle, rgba(255, 255, 255, 0.35) 1.4px, transparent 1.8px); background-size: 16px 16px;">
 <svg aria-hidden="true" style="position: absolute; left: 0px; top: 0px; width: 100%; height: auto;" viewbox="0 0 400 82">
 <defs>
@@ -385,40 +385,37 @@ h1,h2,h3,p{text-wrap:balance}
 <h3 style='margin: 0px; font-family: "Great Vibes", cursive; font-weight: 400; font-size: 46px; line-height: 1.05; color: rgb(63, 42, 5);'><span class="sc-interp">Haldi</span></h3>
 </div>
 </div>
-<div style="flex: 1 1 0%; display: flex; flex-direction: column; padding: 18px 22px 22px;">
+<div style="grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0px; align-content: start; padding: 18px 22px 22px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
 <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(15, 92, 85);"><span class="sc-interp">Sat 20 · Morning</span></span>
-<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);">[Time]</span>
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">8:30 AM onwards</span></span>
 </div>
-<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">A sunny morning of turmeric and laughter.</span></p>
+<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">A sunny morning of turmeric, marigolds and laughter, as both families shower us with haldi and blessings.</span></p>
 <div style="border-radius: 16px; background: rgb(253, 245, 236); border: 1px solid rgb(240, 224, 204); padding: 14px 16px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
 <span style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(140, 100, 32);">Dress code</span>
-<span aria-hidden="true" style="display: flex; gap: 5px;">
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
+<span aria-label="Colours: Turmeric yellow, Marigold, Ivory, Red" role="img" style="display: flex; gap: 5px;">
+<span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(245, 194, 43);" title="Turmeric yellow"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(238, 138, 26);" title="Marigold"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(251, 243, 225);" title="Ivory"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(200, 16, 46);" title="Red"></span>
 </span>
 </div>
-<p style='margin: 8px 0px 0px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; line-height: 1.3; color: rgb(122, 67, 0);'><span class="sc-interp">A 2 States theme, where Bengal meets Tamil Nadu</span></p>
+<p style='margin: 8px 0px 0px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; line-height: 1.3; color: rgb(122, 67, 0);'><span class="sc-interp">A 2 States theme, where Bengal meets Tamil Nadu with a twist.</span></p>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#A3245A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 6 h10 l2 9 h-14z"></path><path d="M17 15 L8 42 h32 L31 15"></path><path d="M12 33 h24"></path><path d="M29 7 C40 10 42 22 38 30"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">Tamil silk saree &amp; jasmine</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">Tamil / Bengali attire</span></span>
 </div>
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#0F5C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 6 h12 l9 6 -3 8 -5 -2 v24 H17 V18 l-5 2 -3 -8z"></path><path d="M24 6 v14"></path><path d="M17 36 h14"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">Bengali dhoti &amp; panjabi</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">Bengali Dhoti Kurta / Tamil Veshti</span></span>
 </div>
 </div>
 </div>
-<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0px 16px; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">[Venue] · Map</span></a>
+<div style="margin-top: 18px; align-self: end; display: flex; flex-wrap: wrap; gap: 8px;">
+<a href="https://maps.app.goo.gl/kPRkSifW7RZiwigF9?g_st=iw" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0px 14px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">The 12 Square · Map</span></a>
 </div>
 </div>
 </article>
-<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; flex: 1 1 300px; max-width: 366px; display: flex; flex-direction: column; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0s;">
+<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0px; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0s;">
 <div style="position: relative; height: 196px; overflow: hidden; flex: 0 0 auto; background-color: rgb(107, 15, 35);">
 <svg aria-hidden="true" style="position: absolute; right: -60px; top: 40%; width: 220px; height: 220px; opacity: 0.16; animation: 120s linear 0s infinite normal none running spin;" viewbox="-100 -100 200 200"><defs><ellipse cx="0" cy="-70" fill="none" id="sm" rx="12" ry="28" stroke="#E9C27A" stroke-width="1.6"></ellipse></defs><circle fill="none" r="92" stroke="#E9C27A" stroke-width="1.4"></circle><circle fill="none" r="40" stroke="#E9C27A" stroke-width="1.4"></circle><use href="#sm"></use><use href="#sm" transform="rotate(30)"></use><use href="#sm" transform="rotate(60)"></use><use href="#sm" transform="rotate(90)"></use><use href="#sm" transform="rotate(120)"></use><use href="#sm" transform="rotate(150)"></use><use href="#sm" transform="rotate(180)"></use><use href="#sm" transform="rotate(210)"></use><use href="#sm" transform="rotate(240)"></use><use href="#sm" transform="rotate(270)"></use><use href="#sm" transform="rotate(300)"></use><use href="#sm" transform="rotate(330)"></use></svg>
 <div aria-hidden="true" style="position: absolute; inset: 8px; border: 1px solid rgba(233, 194, 122, 0.7); border-radius: 11px;"></div>
@@ -430,39 +427,37 @@ h1,h2,h3,p{text-wrap:balance}
 <h3 style='margin: 0px; font-family: "Great Vibes", cursive; font-weight: 400; font-size: 46px; line-height: 1.05; color: rgb(252, 235, 210);'><span class="sc-interp">Shaadi</span></h3>
 </div>
 </div>
-<div style="flex: 1 1 0%; display: flex; flex-direction: column; padding: 18px 22px 22px;">
+<div style="grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0px; align-content: start; padding: 18px 22px 22px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(15, 92, 85);"><span class="sc-interp">Sat 20 · Afternoon</span></span>
-<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);">[Time]</span>
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(15, 92, 85);"><span class="sc-interp">Sat 20 · Evening</span></span>
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">5 PM onwards</span></span>
 </div>
-<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">The pheras under the mandap.</span></p>
+<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">As the evening settles in, we take our pheras around the sacred fire and promise each other forever.</span></p>
 <div style="border-radius: 16px; background: rgb(253, 245, 236); border: 1px solid rgb(240, 224, 204); padding: 14px 16px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
 <span style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(140, 100, 32);">Dress code</span>
-<span aria-hidden="true" style="display: flex; gap: 5px;">
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
+<span aria-label="Colours: Bridal red, Maroon, Gold, Ivory" role="img" style="display: flex; gap: 5px;">
+<span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(200, 16, 46);" title="Bridal red"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(122, 21, 48);" title="Maroon"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(212, 164, 74);" title="Gold"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(245, 230, 198);" title="Ivory"></span>
 </span>
 </div>
+<p style='margin: 8px 0px 0px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; line-height: 1.3; color: rgb(122, 67, 0);'><span class="sc-interp">Come in your traditional finest: rich silks, regal reds and a glint of gold</span></p>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#A3245A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 6 h10 l2 9 h-14z"></path><path d="M17 15 L8 42 h32 L31 15"></path><path d="M12 33 h24"></path><path d="M29 7 C40 10 42 22 38 30"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">Traditional attire</span></span>
 </div>
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#0F5C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 6 h12 l9 6 -3 8 -5 -2 v24 H17 V18 l-5 2 -3 -8z"></path><path d="M24 6 v14"></path><path d="M17 36 h14"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">Traditional attire</span></span>
 </div>
 </div>
 </div>
-<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0px 16px; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">[Venue] · Map</span></a>
+<div style="margin-top: 18px; align-self: end; display: flex; flex-wrap: wrap; gap: 8px;">
+<a href="https://maps.app.goo.gl/DKZnQYU4dcXDB1VUA" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0px 14px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">Green Park, The Stadel · Map</span></a>
 </div>
 </div>
 </article>
-<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; flex: 1 1 300px; max-width: 366px; display: flex; flex-direction: column; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0.12s;">
+<article class="rv" style="position: relative; overflow: hidden; border-radius: 22px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0px; box-sizing: border-box; background: rgb(255, 255, 255); border: 1px solid rgba(201, 151, 63, 0.3); box-shadow: rgba(40, 20, 30, 0.13) 0px 18px 38px; transition-delay: 0.12s;">
 <div style="position: relative; height: 196px; overflow: hidden; flex: 0 0 auto; background: linear-gradient(160deg, rgb(14, 77, 92) 0%, rgb(18, 58, 82) 55%, rgb(58, 31, 79) 100%);">
 <svg aria-hidden="true" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 46px;"><defs><pattern height="46" id="cry" patternunits="userSpaceOnUse" width="22"><line stroke="#C9A86A" stroke-width=".8" x1="11" x2="11" y1="0" y2="30"></line><circle cx="11" cy="12" fill="#FFFFFF" r="1.6" stroke="#C9A86A" stroke-width=".6"></circle><circle cx="11" cy="22" fill="#FFFFFF" r="1.6" stroke="#C9A86A" stroke-width=".6"></circle><path d="M11 30 L14 36 L11 44 L8 36Z" fill="#FFFFFF" stroke="#C9A86A" stroke-width=".7"></path></pattern></defs><rect fill="url(#cry)" height="46" opacity=".85" width="100%"></rect></svg>
 <svg aria-hidden="true" style="position: absolute; left: 50%; top: 0px; width: 108px; height: 85px; margin-left: -54px;" viewbox="0 0 140 110">
@@ -481,35 +476,33 @@ h1,h2,h3,p{text-wrap:balance}
 <h3 style='margin: 0px; font-family: "Great Vibes", cursive; font-weight: 400; font-size: 46px; line-height: 1.05; color: rgb(255, 246, 232);'><span class="sc-interp">Reception</span></h3>
 </div>
 </div>
-<div style="flex: 1 1 0%; display: flex; flex-direction: column; padding: 18px 22px 22px;">
+<div style="grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0px; align-content: start; padding: 18px 22px 22px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
 <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(15, 92, 85);"><span class="sc-interp">Sat 20 · Evening</span></span>
-<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);">[Time]</span>
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(140, 100, 32);"><span class="sc-interp">7 PM onwards</span></span>
 </div>
-<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">Dinner, dancing and our first evening as a married couple.</span></p>
+<p style='margin: 10px 0px 16px; font-family: "Cormorant Garamond", serif; font-size: 18px; line-height: 1.45; color: rgb(74, 53, 64);'><span class="sc-interp">Join us for dinner, music and dancing as we celebrate our first evening as husband and wife.</span></p>
 <div style="border-radius: 16px; background: rgb(253, 245, 236); border: 1px solid rgb(240, 224, 204); padding: 14px 16px;">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
 <span style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(140, 100, 32);">Dress code</span>
-<span aria-hidden="true" style="display: flex; gap: 5px;">
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
-<span style="width: 18px; height: 18px; border-radius: 50%; border: 1px dashed rgb(201, 169, 138); background: rgb(255, 255, 255);"></span>
+<span aria-label="Colours: Midnight, Blush pink, Gold, Teal" role="img" style="display: flex; gap: 5px;">
+<span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(27, 27, 42);" title="Midnight"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(243, 169, 193);" title="Blush pink"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(233, 194, 122);" title="Gold"></span><span style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid rgb(255, 255, 255); box-shadow: rgba(140, 100, 32, 0.35) 0px 0px 0px 1px; background: rgb(14, 77, 92);" title="Teal"></span>
 </span>
 </div>
+<p style='margin: 8px 0px 0px; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; line-height: 1.3; color: rgb(122, 67, 0);'><span class="sc-interp">Traditional glamour with an evening sparkle: jewel tones, rich embroidery and festive shine</span></p>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#A3245A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19 6 h10 l2 9 h-14z"></path><path d="M17 15 L8 42 h32 L31 15"></path><path d="M12 33 h24"></path><path d="M29 7 C40 10 42 22 38 30"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(163, 36, 90);">Her</span><span class="sc-interp">Traditional attire</span></span>
 </div>
 <div style="display: flex; gap: 8px; align-items: flex-start;">
 <svg aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 auto;" viewbox="0 0 48 48"><g fill="none" stroke="#0F5C55" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18 6 h12 l9 6 -3 8 -5 -2 v24 H17 V18 l-5 2 -3 -8z"></path><path d="M24 6 v14"></path><path d="M17 36 h14"></path></g></svg>
-<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">[Outfit]</span></span>
+<span style='font-family: "Cormorant Garamond", serif; font-size: 15px; line-height: 1.3; color: rgb(58, 36, 51);'><span style="display: block; font-family: Marcellus, serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(15, 92, 85);">Him</span><span class="sc-interp">Traditional attire</span></span>
 </div>
 </div>
 </div>
-<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+Kolkata" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0px 16px; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">[Venue] · Map</span></a>
+<div style="margin-top: 18px; align-self: end; display: flex; flex-wrap: wrap; gap: 8px;">
+<a href="https://maps.app.goo.gl/DKZnQYU4dcXDB1VUA" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0px 14px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(15, 92, 85, 0.4); color: rgb(15, 92, 85); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;" target="_blank"><svg aria-hidden="true" style="width: 14px; height: 14px;" viewbox="0 0 24 24"><path d="M12 21s6.5-6.6 6.5-11a6.5 6.5 0 0 0-13 0c0 4.4 6.5 11 6.5 11z" fill="none" stroke="#0F5C55" stroke-width="1.6"></path><circle cx="12" cy="10" fill="#0F5C55" r="2.3"></circle></svg><span class="sc-interp">Green Park, The Stadel · Map</span></a>
 </div>
 </div>
 </article>
@@ -574,7 +567,7 @@ h1,h2,h3,p{text-wrap:balance}
 <script>
 (function () {
   'use strict';
-  var TARGET = new Date('2027-02-19T09:00:00+05:30').getTime();
+  var TARGET = new Date('2027-02-19T11:30:00+05:30').getTime();
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -708,6 +701,8 @@ h1,h2,h3,p{text-wrap:balance}
   var curtain = sticky && $('.door', sticky);
   var sd = sticky && Array.prototype.filter.call(sticky.children, function (c) { return !c.classList.contains('door'); })[0];
   var hint = curtain && $('[data-hint]', curtain);
+  var vin = curtain && $('[data-vin]', curtain);
+  if (vin) vin.classList.add('vw');
   var fit = 1, fitW = 0, fitH = 0, raf = 0;
   function measureFit() {
     var prev = sd.style.transform; sd.style.transform = 'none';
@@ -724,12 +719,14 @@ h1,h2,h3,p{text-wrap:balance}
       if (!date || !sd || inside.style.display === 'none') return;
       var vh = window.innerHeight, r = date.getBoundingClientRect();
       var span = Math.max(1, r.height - vh);
-      var p = Math.min(1, Math.max(0, (-r.top - vh * 0.04) / (span * 0.7)));
+      var p = Math.min(1, Math.max(0, (-r.top - span * 0.2) / (span * 0.55)));
       if (reduce) p = 1;
       var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       if (fitW !== window.innerWidth || fitH !== sd.clientHeight) { fitW = window.innerWidth; fitH = sd.clientHeight; measureFit(); }
       if (curtain) { curtain.style.transform = 'translateY(' + (e * 104).toFixed(2) + '%)'; curtain.style.opacity = (1 - Math.max(0, e - 0.7) / 0.3 * 0.4).toFixed(3); }
       if (hint) hint.style.opacity = Math.max(0, 1 - p * 4).toFixed(3);
+      if (vin) { if (r.top <= vh * 0.3) vin.classList.add('arrive'); else if (r.top > vh * 0.75) vin.classList.remove('arrive'); }
+      if (p >= 0.8) sd.classList.add('pinon'); else if (p < 0.4) sd.classList.remove('pinon');
       sd.style.opacity = (0.25 + 0.75 * e).toFixed(3);
       sd.style.transform = 'scale(' + (fit * (0.92 + 0.08 * e)).toFixed(4) + ')';
     });
