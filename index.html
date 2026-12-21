@@ -705,7 +705,7 @@ h1,h2,h3,p{text-wrap:balance}
     fadeIn();
     var p = song.play();
     if (!p || !p.then) { playing = true; setMusicIcon(); }
-    else p.then(function () { if (mode === 'file') { playing = true; setMusicIcon(); } }, function () {});
+    else p.then(function () { if (mode === 'file') { playing = true; setMusicIcon(); stopListening(); } }, function () {});
     if (p && p.catch) p.catch(function (err) {
       if (mode !== 'file') return;
       mode = null; playing = false; setMusicIcon();
@@ -733,15 +733,23 @@ h1,h2,h3,p{text-wrap:balance}
     }
     setMusicIcon();
   }
-  // Music starts on the visitor's first tap or click anywhere (phones need this).
+  // Music starts on the visitor's first tap anywhere, including the landing page.
+  // iPhones send no "click" for taps on plain parts of a page, so touchend is used too.
+  // The listeners stay until the music has really started, in case a tap is refused.
+  var GESTURES = ['touchend', 'click', 'keydown'];
+  function stopListening() { GESTURES.forEach(function (t) { document.removeEventListener(t, firstGesture, true); }); }
   function firstGesture(e) {
     if (e && e.target && musicBtn.contains(e.target)) return; // the button handles itself
-    document.removeEventListener('click', firstGesture, true);
-    document.removeEventListener('keydown', firstGesture, true);
-    if (!mode && !userPaused) { try { startMusic(true); } catch (err) {} }
+    if (userPaused) { stopListening(); return; }
+    if (mode === 'synth') {
+      if (ac && ac.state !== 'running') { try { ac.resume(); } catch (err) {} }
+      else stopListening();
+      return;
+    }
+    if (mode === 'file') { if (playing) stopListening(); return; } // started, or a start is under way
+    try { startMusic(true); } catch (err) {}
   }
-  document.addEventListener('click', firstGesture, true);
-  document.addEventListener('keydown', firstGesture, true);
+  GESTURES.forEach(function (t) { document.addEventListener(t, firstGesture, true); });
   musicBtn.addEventListener('click', toggleMusic);
   setMusicIcon();
 
