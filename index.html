@@ -598,7 +598,7 @@ h1,h2,h3,p{text-wrap:balance}
     var AC = window.AudioContext || window.webkitAudioContext;
     ac = new AC();
     var master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-    master.gain.linearRampToValueAtTime(0.9, ac.currentTime + 3);
+    master.gain.linearRampToValueAtTime(0.5, ac.currentTime + 3);
     var len = Math.floor(ac.sampleRate * 3.2), ir = ac.createBuffer(2, len, ac.sampleRate);
     for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
     var verb = ac.createConvolver(); verb.buffer = ir;
@@ -643,6 +643,9 @@ h1,h2,h3,p{text-wrap:balance}
   // so the music starts on the first interaction anywhere, even on the landing page.
   var MUSIC_FILE = 'music.mp3';
   var song = null, mode = null, songBad = false, userPaused = false, fadeT = null; // mode: 'file' or 'synth'
+  var SONG_LEVEL = 0.4;   // background level (1 = full volume)
+  var SONG_TONE = 3200;   // softens the brightest highs, in Hz
+  var songCtx = null, songGain = null;
   try {
     song = new Audio();
     song.loop = true;
@@ -653,14 +656,38 @@ h1,h2,h3,p{text-wrap:balance}
     });
     song.src = MUSIC_FILE;
   } catch (e) { song = null; songBad = true; }
+  // Route the song through a gentle low-pass filter and a gain stage. This also
+  // makes the lower volume work on iPhones, which ignore audio.volume.
+  // It must be set up during a tap, so the first automatic attempt uses plain volume.
+  function routeSong() {
+    if (songCtx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      songCtx = new AC();
+      var src = songCtx.createMediaElementSource(song);
+      var tone = songCtx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = SONG_TONE; tone.Q.value = 0.5;
+      songGain = songCtx.createGain(); songGain.gain.value = 0.0001;
+      src.connect(tone); tone.connect(songGain); songGain.connect(songCtx.destination);
+      song.volume = 1;
+      return true;
+    } catch (e) { songCtx = null; songGain = null; return false; }
+  }
   function fadeIn() {
     clearInterval(fadeT);
+    if (songGain) {
+      var t = songCtx.currentTime;
+      songGain.gain.cancelScheduledValues(t);
+      songGain.gain.setValueAtTime(0.0001, t);
+      songGain.gain.linearRampToValueAtTime(SONG_LEVEL, t + 3); // about three seconds
+      return;
+    }
     try { song.volume = 0; } catch (e) {}
     var v = 0;
     fadeT = setInterval(function () {
-      v = Math.min(0.85, v + 0.03);
+      v = Math.min(SONG_LEVEL, v + 0.015);
       try { song.volume = v; } catch (e) {}
-      if (v >= 0.85) clearInterval(fadeT);
+      if (v >= SONG_LEVEL) clearInterval(fadeT);
     }, 100); // about three seconds
   }
   function startSynth() {
@@ -669,6 +696,7 @@ h1,h2,h3,p{text-wrap:balance}
   }
   function startFile(fallback) {
     mode = 'file';
+    if (fallback && routeSong()) { try { songCtx.resume(); } catch (e) {} }
     fadeIn();
     var p = song.play();
     if (fallback || !p || !p.then) { playing = true; setMusicIcon(); }
@@ -692,7 +720,7 @@ h1,h2,h3,p{text-wrap:balance}
         if (mode === 'file') song.pause(); else ac.suspend();
         playing = false; userPaused = true;
       } else {
-        if (mode === 'file') song.play(); else ac.resume();
+        if (mode === 'file') { if (songCtx) songCtx.resume(); song.play(); } else ac.resume();
         playing = true; userPaused = false;
       }
     } catch (e) {
