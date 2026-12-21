@@ -637,12 +637,51 @@ h1,h2,h3,p{text-wrap:balance}
       }
     }, 400);
   }
+  // Your own song: put a file called music.mp3 next to index.html.
+  // If it is missing or cannot play, the soft generated tanpura plays instead.
+  var MUSIC_FILE = 'music.mp3';
+  var song = null, mode = null; // mode: 'file' or 'synth'
+  try {
+    song = new Audio();
+    song.loop = true;
+    song.preload = 'auto';
+    song.src = MUSIC_FILE;
+  } catch (e) { song = null; }
+  function startSynth() {
+    try { if (ac) ac.close(); } catch (e) {}
+    ac = null; mode = 'synth'; buildMusic();
+  }
+  function startFile() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    ac = new AC();
+    var src = ac.createMediaElementSource(song);
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, ac.currentTime);
+    g.gain.linearRampToValueAtTime(0.85, ac.currentTime + 3); // gentle fade-in
+    src.connect(g); g.connect(ac.destination);
+    mode = 'file';
+    var p = song.play();
+    if (p && p.catch) p.catch(function () { if (mode === 'file') { startSynth(); setMusicIcon(); } });
+  }
+  if (song) song.addEventListener('error', function () {
+    if (mode === 'file') { startSynth(); setMusicIcon(); }
+  });
   function toggleMusic() {
     try {
-      if (!ac) { buildMusic(); playing = true; }
-      else if (playing) { ac.suspend(); playing = false; }
-      else { ac.resume(); playing = true; }
-    } catch (e) {}
+      if (!ac) {
+        if (song && !song.error) startFile(); else startSynth();
+        playing = true;
+      } else if (playing) {
+        if (mode === 'file') song.pause();
+        ac.suspend(); playing = false;
+      } else {
+        ac.resume();
+        if (mode === 'file') song.play();
+        playing = true;
+      }
+    } catch (e) {
+      try { if (!mode || mode === 'file') { startSynth(); playing = true; } } catch (e2) {}
+    }
     setMusicIcon();
   }
   musicBtn.addEventListener('click', toggleMusic);
