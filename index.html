@@ -639,51 +639,75 @@ h1,h2,h3,p{text-wrap:balance}
   }
   // Your own song: put a file called music.mp3 next to index.html.
   // If it is missing or cannot play, the soft generated tanpura plays instead.
+  // Browsers only allow sound after the visitor's first tap, click or key press,
+  // so the music starts on the first interaction anywhere, even on the landing page.
   var MUSIC_FILE = 'music.mp3';
-  var song = null, mode = null; // mode: 'file' or 'synth'
+  var song = null, mode = null, songBad = false, userPaused = false, fadeT = null; // mode: 'file' or 'synth'
   try {
     song = new Audio();
     song.loop = true;
     song.preload = 'auto';
+    song.addEventListener('error', function () {
+      songBad = true;
+      if (mode === 'file') { mode = null; playing = false; setMusicIcon(); }
+    });
     song.src = MUSIC_FILE;
-  } catch (e) { song = null; }
+  } catch (e) { song = null; songBad = true; }
+  function fadeIn() {
+    clearInterval(fadeT);
+    try { song.volume = 0; } catch (e) {}
+    var v = 0;
+    fadeT = setInterval(function () {
+      v = Math.min(0.85, v + 0.03);
+      try { song.volume = v; } catch (e) {}
+      if (v >= 0.85) clearInterval(fadeT);
+    }, 100); // about three seconds
+  }
   function startSynth() {
     try { if (ac) ac.close(); } catch (e) {}
-    ac = null; mode = 'synth'; buildMusic();
+    ac = null; mode = 'synth'; buildMusic(); playing = true; setMusicIcon();
   }
-  function startFile() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    ac = new AC();
-    var src = ac.createMediaElementSource(song);
-    var g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, ac.currentTime);
-    g.gain.linearRampToValueAtTime(0.85, ac.currentTime + 3); // gentle fade-in
-    src.connect(g); g.connect(ac.destination);
+  function startFile(fallback) {
     mode = 'file';
+    fadeIn();
     var p = song.play();
-    if (p && p.catch) p.catch(function () { if (mode === 'file') { startSynth(); setMusicIcon(); } });
+    if (fallback || !p || !p.then) { playing = true; setMusicIcon(); }
+    else p.then(function () { if (mode === 'file') { playing = true; setMusicIcon(); } }, function () {});
+    if (p && p.catch) p.catch(function (err) {
+      if (mode !== 'file') return;
+      mode = null; playing = false; setMusicIcon();
+      var blocked = err && err.name === 'NotAllowedError';
+      if (!blocked) songBad = true;
+      if (fallback && !blocked) startSynth();
+    });
   }
-  if (song) song.addEventListener('error', function () {
-    if (mode === 'file') { startSynth(); setMusicIcon(); }
-  });
+  function startMusic(fromGesture) {
+    if (song && !songBad) startFile(fromGesture);
+    else if (fromGesture) startSynth();
+  }
   function toggleMusic() {
     try {
-      if (!ac) {
-        if (song && !song.error) startFile(); else startSynth();
-        playing = true;
-      } else if (playing) {
-        if (mode === 'file') song.pause();
-        ac.suspend(); playing = false;
+      if (!mode) { userPaused = false; startMusic(true); }
+      else if (playing) {
+        if (mode === 'file') song.pause(); else ac.suspend();
+        playing = false; userPaused = true;
       } else {
-        ac.resume();
-        if (mode === 'file') song.play();
-        playing = true;
+        if (mode === 'file') song.play(); else ac.resume();
+        playing = true; userPaused = false;
       }
     } catch (e) {
-      try { if (!mode || mode === 'file') { startSynth(); playing = true; } } catch (e2) {}
+      try { startSynth(); } catch (e2) {}
     }
     setMusicIcon();
   }
+  // try straight away (some browsers allow it), then on the first interaction
+  try { startMusic(false); } catch (e) {}
+  function firstGesture(e) {
+    if (e && e.target && musicBtn.contains(e.target)) return; // the button handles itself
+    if (!playing && !userPaused) { try { startMusic(true); } catch (err) {} }
+    if (playing) ['pointerdown', 'touchend', 'keydown', 'click'].forEach(function (t) { document.removeEventListener(t, firstGesture, true); });
+  }
+  ['pointerdown', 'touchend', 'keydown', 'click'].forEach(function (t) { document.addEventListener(t, firstGesture, true); });
   musicBtn.addEventListener('click', toggleMusic);
   setMusicIcon();
 
@@ -702,7 +726,7 @@ h1,h2,h3,p{text-wrap:balance}
   var coverBase = cover.getAttribute('style');
   openBtn.addEventListener('click', function () {
     cover.style.opacity = '0'; cover.style.transform = 'scale(1.04)'; cover.style.filter = 'blur(6px)';
-    if (!playing) toggleMusic();
+    if (!playing && !userPaused) startMusic(true);
     setTimeout(function () {
       cover.style.display = 'none';
       inside.style.display = '';
