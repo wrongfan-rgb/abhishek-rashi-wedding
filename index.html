@@ -646,6 +646,10 @@ h1,h2,h3,p{text-wrap:balance}
   var SONG_LEVEL = 0.4;   // background level (1 = full volume)
   var SONG_TONE = 3200;   // softens the brightest highs, in Hz
   var songCtx = null, songGain = null;
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var hasSession = false;
+  try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; hasSession = true; } } catch (e) {}
+  var canRoute = !isIOS || hasSession; // without it, an iPhone on silent would mute the song
   try {
     song = new Audio();
     song.loop = true;
@@ -661,6 +665,7 @@ h1,h2,h3,p{text-wrap:balance}
   // It must be set up during a tap, so the first automatic attempt uses plain volume.
   function routeSong() {
     if (songCtx) return true;
+    if (!canRoute) return false;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
     try {
@@ -699,7 +704,7 @@ h1,h2,h3,p{text-wrap:balance}
     if (fallback && routeSong()) { try { songCtx.resume(); } catch (e) {} }
     fadeIn();
     var p = song.play();
-    if (fallback || !p || !p.then) { playing = true; setMusicIcon(); }
+    if (!p || !p.then) { playing = true; setMusicIcon(); }
     else p.then(function () { if (mode === 'file') { playing = true; setMusicIcon(); } }, function () {});
     if (p && p.catch) p.catch(function (err) {
       if (mode !== 'file') return;
@@ -728,14 +733,15 @@ h1,h2,h3,p{text-wrap:balance}
     }
     setMusicIcon();
   }
-  // try straight away (some browsers allow it), then on the first interaction
-  try { startMusic(false); } catch (e) {}
+  // Music starts on the visitor's first tap or click anywhere (phones need this).
   function firstGesture(e) {
     if (e && e.target && musicBtn.contains(e.target)) return; // the button handles itself
-    if (!playing && !userPaused) { try { startMusic(true); } catch (err) {} }
-    if (playing) ['pointerdown', 'touchend', 'keydown', 'click'].forEach(function (t) { document.removeEventListener(t, firstGesture, true); });
+    document.removeEventListener('click', firstGesture, true);
+    document.removeEventListener('keydown', firstGesture, true);
+    if (!mode && !userPaused) { try { startMusic(true); } catch (err) {} }
   }
-  ['pointerdown', 'touchend', 'keydown', 'click'].forEach(function (t) { document.addEventListener(t, firstGesture, true); });
+  document.addEventListener('click', firstGesture, true);
+  document.addEventListener('keydown', firstGesture, true);
   musicBtn.addEventListener('click', toggleMusic);
   setMusicIcon();
 
